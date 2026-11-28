@@ -66,6 +66,9 @@ export interface TicketItemTax {
   /** Tasa o cuota. */
   taxRate: number | string;
 
+  /** Base en las unidades de la cuota, hasta 6 decimales. Obligatoria con Cuota; con Tasa o Exento FiscalAPI la calcula. */
+  base?: number | string;
+
   /** "T" (traslado) o "R" (retención). */
   taxFlagCode: string;
 }

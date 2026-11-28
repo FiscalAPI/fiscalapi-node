@@ -1618,6 +1618,9 @@ export interface ItemTax {
   /** Tasa del impuesto. Catálogo del SAT c_TasaOCuota  */
   taxRate?: string | number; 
 
+  /** Base en las unidades de la cuota, hasta 6 decimales. Obligatoria con Cuota; con Tasa o Exento FiscalAPI la calcula. */
+  base?: string | number;
+
   /** Código que indica la naturaleza del impuesto. "T": Impuesto Traslado, "R": Impuesto Retenido */
   taxFlagCode: string;
 }
