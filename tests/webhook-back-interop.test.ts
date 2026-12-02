@@ -17,17 +17,23 @@ const CREATED_AT_MS = Date.UTC(2026, 9, 12, 18, 47, 53);
 
 // Los sobres de WebhookEnvelopeTests de fapi-back, con ids fijos.
 const CANCELED_INVOICE_BODY =
-  '{"id":"0f6b2c1e-7d3a-4e8b-9c51-2a4d6e8f0b13","type":"invoice.canceled","createdAt":"2026-10-12T18:47:53Z","personId":"4b1c2d3e-0000-4000-8000-000000000002","data":{"relatedObject":{"id":"9f8e7d6c-0000-4000-8000-0000000000a1","type":"invoice","url":"/api/v4/invoices/9f8e7d6c-0000-4000-8000-0000000000a1"},"status":"X","previousStatus":"C","reason":null}}';
+  '{"id":"0f6b2c1e-7d3a-4e8b-9c51-2a4d6e8f0b13","type":"invoice.canceled","createdAt":"2026-10-12T18:47:53Z","personId":"4b1c2d3e-0000-4000-8000-000000000002","data":{"relatedObject":{"id":"9f8e7d6c-0000-4000-8000-0000000000a1","type":"invoice","url":"/api/v4/invoices/9f8e7d6c-0000-4000-8000-0000000000a1"},"status":"X","previousStatus":"C","reason":null,"creditType":null}}';
 
 const REJECTED_CANCELLATION_BODY =
-  '{"id":"0f6b2c1e-7d3a-4e8b-9c51-2a4d6e8f0b13","type":"invoice.cancellation_rejected","createdAt":"2026-10-12T18:47:53Z","personId":"4b1c2d3e-0000-4000-8000-000000000002","data":{"relatedObject":{"id":"9f8e7d6c-0000-4000-8000-0000000000a1","type":"invoice","url":"/api/v4/invoices/9f8e7d6c-0000-4000-8000-0000000000a1"},"status":"V","previousStatus":"C","reason":"rejectedByRecipient"}}';
+  '{"id":"0f6b2c1e-7d3a-4e8b-9c51-2a4d6e8f0b13","type":"invoice.cancellation_rejected","createdAt":"2026-10-12T18:47:53Z","personId":"4b1c2d3e-0000-4000-8000-000000000002","data":{"relatedObject":{"id":"9f8e7d6c-0000-4000-8000-0000000000a1","type":"invoice","url":"/api/v4/invoices/9f8e7d6c-0000-4000-8000-0000000000a1"},"status":"V","previousStatus":"C","reason":"rejectedByRecipient","creditType":null}}';
 
 const COMPLETED_DOWNLOAD_REQUEST_BODY =
-  '{"id":"0f6b2c1e-7d3a-4e8b-9c51-2a4d6e8f0b13","type":"download_request.completed","createdAt":"2026-10-12T18:47:53Z","personId":null,"data":{"relatedObject":{"id":"3c2b1a09-0000-4000-8000-0000000000b7","type":"download_request","url":"/api/v4/download-requests/3c2b1a09-0000-4000-8000-0000000000b7"},"status":null,"previousStatus":null,"reason":null}}';
+  '{"id":"0f6b2c1e-7d3a-4e8b-9c51-2a4d6e8f0b13","type":"download_request.completed","createdAt":"2026-10-12T18:47:53Z","personId":null,"data":{"relatedObject":{"id":"3c2b1a09-0000-4000-8000-0000000000b7","type":"download_request","url":"/api/v4/download-requests/3c2b1a09-0000-4000-8000-0000000000b7"},"status":null,"previousStatus":null,"reason":null,"creditType":null}}';
+
+const CREDIT_BALANCE_OWNER_ID = 'rl-test-wh011-owner-a000000000000000';
+
+// El sobre real de un evento de saldo del back.
+const CREDIT_BALANCE_CRITICAL_BODY =
+  '{"id":"52bc066d-78dd-4210-ad20-8043aeff257d","type":"credit_balance.critical","createdAt":"2026-12-02T12:42:38Z","personId":"rl-test-wh011-owner-a000000000000000","data":{"relatedObject":{"id":"rl-test-wh011-owner-a000000000000000","type":"person","url":"/api/v4/people/rl-test-wh011-owner-a000000000000000"},"status":"critical","previousStatus":"low","reason":null,"creditType":"stamp"}}';
 
 // El sobre de "Enviar prueba" del back (POST /api/v4/webhooks/{id}/test): el recurso es el webhook mismo.
 const WEBHOOK_TEST_BODY =
-  '{"id":"0f6b2c1e-7d3a-4e8b-9c51-2a4d6e8f0b13","type":"webhook.test","createdAt":"2026-10-12T18:47:53Z","personId":null,"data":{"relatedObject":{"id":"6a5b4c3d-0000-4000-8000-0000000000c9","type":"webhook","url":"/api/v4/webhooks/6a5b4c3d-0000-4000-8000-0000000000c9"},"status":null,"previousStatus":null,"reason":null}}';
+  '{"id":"0f6b2c1e-7d3a-4e8b-9c51-2a4d6e8f0b13","type":"webhook.test","createdAt":"2026-10-12T18:47:53Z","personId":null,"data":{"relatedObject":{"id":"6a5b4c3d-0000-4000-8000-0000000000c9","type":"webhook","url":"/api/v4/webhooks/6a5b4c3d-0000-4000-8000-0000000000c9"},"status":null,"previousStatus":null,"reason":null,"creditType":null}}';
 
 function verifyDelivered(body: string, receiverSecrets: string[], ...signingSecrets: string[]): WebhookEvent {
   jest.spyOn(Date, 'now').mockReturnValue(TIMESTAMP * 1000);
@@ -63,7 +69,25 @@ test('una entrega del back firmada durante una rotación verifica con cualquiera
     expect(event.data.status).toBe('X');
     expect(event.data.previousStatus).toBe('C');
     expect(event.data.reason).toBeNull();
+    expect(event.data.creditType).toBeNull();
   }
+});
+
+test('un evento de saldo del back lee nivel, persona, tipo de crédito y el recurso persona', () => {
+  const secret = generateSecret();
+
+  const event = verifyDelivered(CREDIT_BALANCE_CRITICAL_BODY, [secret], secret);
+
+  expect(event.type).toBe(WebhookEventTypes.CreditBalanceCritical);
+  expect(event.personId).toBe(CREDIT_BALANCE_OWNER_ID);
+  expect(event.data.status).toBe('critical');
+  expect(event.data.previousStatus).toBe('low');
+  expect(event.data.creditType).toBe('stamp');
+  expect(event.data.relatedObject).toEqual({
+    id: CREDIT_BALANCE_OWNER_ID,
+    type: 'person',
+    url: `/api/v4/people/${CREDIT_BALANCE_OWNER_ID}`,
+  });
 });
 
 test('una cancelación rechazada trae el motivo en data.reason', () => {
@@ -128,6 +152,9 @@ test('las constantes de tipo son los tipos del back', () => {
     DownloadRequestAbandoned: 'download_request.abandoned',
     DownloadRuleSuspended: 'download_rule.suspended',
     WebhookTest: 'webhook.test',
+    CreditBalanceLow: 'credit_balance.low',
+    CreditBalanceCritical: 'credit_balance.critical',
+    CreditBalanceDepleted: 'credit_balance.depleted',
   });
 });
 
