@@ -33,7 +33,8 @@ export interface WebhookEventData {
 
   /**
    * Estado al que llegó el recurso, con los códigos públicos de la API v4 (factura `V`, `C`, `X`; solicitud de descarga
-   * `1`, `2`, `3`, `-1`; regla de descarga `1`..`4`, `-1`); null si el tipo de evento no lo lleva.
+   * `1`, `2`, `3`, `-1`; regla de descarga `1`..`4`, `-1`); en `credit_balance.*` es el nivel del saldo: `normal`, `low`,
+   * `critical` o `depleted`. Null si el tipo de evento no lo lleva.
    */
   status: string | null;
 
@@ -42,6 +43,9 @@ export interface WebhookEventData {
 
   /** Por qué no procedió la cancelación en `invoice.cancellation_rejected`; null en los demás eventos. */
   reason?: string | null;
+
+  /** Código del tipo de crédito (`stamp`, `validation`, `ticket`) en los eventos `credit_balance.*`; null en los demás. */
+  creditType?: string | null;
 }
 
 /** El recurso al que se refiere un `WebhookEvent`. */
@@ -50,7 +54,7 @@ export interface WebhookRelatedObject {
   id: string;
 
   /**
-   * Tipo de recurso: `invoice`, `download_request`, `download_rule` o `webhook` (el de
+   * Tipo de recurso: `invoice`, `download_request`, `download_rule`, `person` o `webhook` (el de
    * `WebhookEventTypes.WebhookTest`); el conjunto puede crecer.
    */
   type: string;
@@ -88,4 +92,10 @@ export const WebhookEventTypes = {
    * sin persona ni estados.
    */
   WebhookTest: 'webhook.test',
+  /** El saldo de un tipo de crédito bajó al nivel `low`; el tipo está en `data.creditType`. */
+  CreditBalanceLow: 'credit_balance.low',
+  /** El saldo de un tipo de crédito llegó al nivel `critical`; el tipo está en `data.creditType`. */
+  CreditBalanceCritical: 'credit_balance.critical',
+  /** El saldo de un tipo de crédito se agotó (`depleted`); el tipo está en `data.creditType`. */
+  CreditBalanceDepleted: 'credit_balance.depleted',
 } as const;
