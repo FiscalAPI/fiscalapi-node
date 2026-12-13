@@ -1435,6 +1435,48 @@ export interface Invoice extends BaseDto {
   /** Total de la factura. Campo de solo lectura */
   total?: number;
 
+  /**
+   * Total de impuestos trasladados, en la moneda de la factura, con los impuestos locales; 0 en pagos y nómina. Llega
+   * en `invoices.getById` y en la respuesta de `invoices.create`. (Sólo lectura)
+   */
+  totalTransferredTaxes?: number;
+
+  /**
+   * Total de impuestos retenidos, en la moneda de la factura, con los impuestos locales; 0 en pagos y nómina. Llega en
+   * `invoices.getById` y en la respuesta de `invoices.create`. (Sólo lectura)
+   */
+  totalWithheldTaxes?: number;
+
+  /**
+   * Total de impuestos federales trasladados. Solo con `invoices.getById(id, true)`; null sin detalles y al crear.
+   * (Sólo lectura)
+   */
+  totalFederalTransferredTaxes?: number | null;
+
+  /**
+   * Total de impuestos federales retenidos. Solo con `invoices.getById(id, true)`; null sin detalles y al crear.
+   * (Sólo lectura)
+   */
+  totalFederalWithheldTaxes?: number | null;
+
+  /**
+   * Total de impuestos locales trasladados. Solo con `invoices.getById(id, true)`; null sin detalles y al crear.
+   * (Sólo lectura)
+   */
+  totalLocalTransferredTaxes?: number | null;
+
+  /**
+   * Total de impuestos locales retenidos. Solo con `invoices.getById(id, true)`; null sin detalles y al crear.
+   * (Sólo lectura)
+   */
+  totalLocalWithheldTaxes?: number | null;
+
+  /**
+   * Impuestos locales timbrados, con `taxRate` en porcentaje (0.20 es 0.20 %). Solo con `invoices.getById(id, true)`:
+   * vacío sin complemento de impuestos locales, null sin detalles y al crear. (Sólo lectura)
+   */
+  localTaxes?: LocalTax[] | null;
+
   /** UUID de la factura, es el folio fiscal asignado por el SAT al momento del timbrado */
   uuid?: string;
 
@@ -1488,6 +1530,9 @@ export interface Invoice extends BaseDto {
 
   /** Respuesta del SAT. Contiene la información del timbrado. (Sólo lectura) */
   responses?: InvoiceResponse[];
+
+  /** ID del tenant al que pertenece la factura. Atributo de sólo lectura */
+  tenantId?: string;
 }
 
 /**
@@ -1578,6 +1623,12 @@ export interface InvoiceItem {
   /** Cantidad monetaria del descuento aplicado al producto o servicio */
   discount?: number | string;
 
+  /**
+   * Importe del concepto (cantidad por valor unitario), como se timbró. Llega en `invoices.getById` y en la respuesta de
+   * `invoices.create`; al crear no se envía. (Sólo lectura)
+   */
+  amount?: number;
+
   /** Código de la unidad de medida del producto o servicio. Catálogo c_ClaveUnidad */
   unitOfMeasurementCode?: string;
 
@@ -1618,11 +1669,20 @@ export interface ItemTax {
   /** Tasa del impuesto. Catálogo del SAT c_TasaOCuota  */
   taxRate?: string | number; 
 
-  /** Base en las unidades de la cuota, hasta 6 decimales. Obligatoria con Cuota; con Tasa o Exento FiscalAPI la calcula. */
+  /**
+   * Base en las unidades de la cuota, hasta 6 decimales. Obligatoria con Cuota; con Tasa o Exento FiscalAPI la calcula.
+   * En la respuesta es la base con la que se timbró el impuesto.
+   */
   base?: string | number;
 
   /** Código que indica la naturaleza del impuesto. "T": Impuesto Traslado, "R": Impuesto Retenido */
   taxFlagCode: string;
+
+  /**
+   * Importe del traslado o la retención, como se timbró. Llega en `invoices.getById` y en la respuesta de
+   * `invoices.create`; al crear no se envía. (Sólo lectura)
+   */
+  amount?: number;
 }
 
 

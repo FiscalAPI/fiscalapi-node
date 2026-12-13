@@ -480,11 +480,13 @@ Requiere la **e.firma (FIEL)** del contribuyente, no el CSD de timbrado, y que e
 
 ```javascript
 try {
-    const apiResponse = await fiscalApi.manifests.sign({
+    const request = {
         base64Cer: "<FIEL_CER_BASE64>",
         base64Key: "<FIEL_KEY_BASE64>",
         password: "<FIEL_PASSWORD>"
-    });
+    };
+
+    const apiResponse = await fiscalApi.manifests.sign(request);
 
     if (apiResponse.succeeded) {
         console.log(apiResponse.data.fileName);      // EKU9003173C9.pdf
@@ -499,6 +501,12 @@ try {
 ```
 
 Tras una firma exitosa, todas las personas del tenant con el RFC del certificado quedan con `manifestStatusId` en `Signed`; `fiscalApi.persons.getById(...)` lo refleja.
+
+Si la firma puede repetirse (por ejemplo, tras un corte de red), pasa una llave de idempotencia como segundo argumento, de hasta 64 caracteres. Repetir la misma petición con la misma llave de idempotencia en 24 h devuelve la respuesta original sin firmar otra vez, también si fue un error; para reenviar después de un error, usa una llave nueva.
+
+```javascript
+const apiResponse = await fiscalApi.manifests.sign(request, "firma-manifiesto-intento-1");
+```
 
 ### 10. Recibir webhooks
 

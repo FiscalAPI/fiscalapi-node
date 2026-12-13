@@ -43,6 +43,9 @@ export interface UserLookupDto extends BaseDto {
 
   /** Razón social de la persona */
   legalName?: string;
+
+  /** ID del tenant al que pertenece la persona. Atributo de sólo lectura */
+  tenantId?: string;
 }
 
 /**

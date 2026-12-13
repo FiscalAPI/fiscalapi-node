@@ -54,6 +54,9 @@ export interface DownloadRule extends BaseDto {
   
   /** Catálogo del estado de la factura SAT */
   satInvoiceStatus?: CatalogDto;
+
+  /** ID del tenant al que pertenece la regla de descarga. Atributo de sólo lectura */
+  tenantId?: string;
 }
 
 /**
@@ -212,6 +215,9 @@ export interface DownloadRequest extends BaseDto {
      * Número total de reintentos intentados para esta solicitud a través de todas las re-submisiones
      */
     retriesCount?: number;
+
+    /** ID del tenant al que pertenece la solicitud de descarga. Atributo de sólo lectura */
+    tenantId?: string;
   }
 
   /**

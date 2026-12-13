@@ -3,9 +3,7 @@ import { ApiResponse } from '../common/api-response';
 import { BaseFiscalapiService } from './base-fiscalapi-service';
 import { IStampService } from '../abstractions/stamp-service.interface';
 import { StampTransaction, StampTransactionParams } from '../models/stamp';
-
-/** Header de la llave de idempotencia; el mismo que usa el servicio de tickets. */
-const IDEMPOTENCY_KEY_HEADER = 'Idempotency-Key';
+import { idempotencyKeyConfig } from '../utils/idempotency';
 
 /**
  * Implementación del servicio de timbres fiscales
@@ -36,7 +34,7 @@ export class StampService extends BaseFiscalapiService<StampTransaction> impleme
     return await this.executeRequest<boolean, StampTransactionParams>({
       data: request,
       method: 'POST',
-      config: idempotencyKey === undefined ? undefined : { headers: { [IDEMPOTENCY_KEY_HEADER]: idempotencyKey } },
+      config: idempotencyKeyConfig(idempotencyKey),
     });
   }
 
