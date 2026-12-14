@@ -2,7 +2,7 @@
  * GET /api/v4/me: la persona de la credencial con sus features y saldos, con los nombres del back. Los mismos
  * escenarios viven en los SDK de .NET, Python, PHP y Java.
  */
-import { FakeApi } from './fake-api';
+import { FakeApi, readFixture } from './fake-api';
 import { MeService } from '../src/services/me-service';
 import { CreditType, FiscalapiClient, MeInfo } from '../src/index';
 
@@ -16,6 +16,8 @@ const ME_RESPONSE = JSON.stringify({
     tin: 'FUNK671228PH6',
     email: 'persona@example.com',
     tenantId: '102e5f13-e114-41dd-bea7-507fce177281',
+    tenantName: 'Tenant de pruebas SDK',
+    ownerName: 'KARLA FUENTE NOLASCO',
     environment: 'Test',
     isOwner: true,
     features: {
@@ -67,6 +69,8 @@ describe('me.get', () => {
     expect(info.tin).toBe('FUNK671228PH6');
     expect(info.email).toBe('persona@example.com');
     expect(info.tenantId).toBe('102e5f13-e114-41dd-bea7-507fce177281');
+    expect(info.tenantName).toBe('Tenant de pruebas SDK');
+    expect(info.ownerName).toBe('KARLA FUENTE NOLASCO');
     expect(info.environment).toBe('Test');
     expect(info.isOwner).toBe(true);
 
@@ -85,6 +89,16 @@ describe('me.get', () => {
       { creditType: CreditType.Validation, available: 3 },
     ]);
   });
+});
+
+test('deserializa el nombre del tenant y del owner de la respuesta real del back', async () => {
+  api.respondWith(readFixture('me-context.json'));
+
+  const info: MeInfo = (await me.get()).data;
+
+  expect(info.tenantId).toBe('3f1c2a7e-5b4d-4e6f-9a8b-0c1d2e3f4a5b');
+  expect(info.tenantName).toBe('ESCUELA KEMPER URGATE');
+  expect(info.ownerName).toBe('ESCUELA KEMPER URGATE');
 });
 
 test('el cliente expone el servicio me', () => {

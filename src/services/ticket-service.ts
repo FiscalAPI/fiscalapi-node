@@ -1,13 +1,10 @@
-import { AxiosRequestConfig } from 'axios';
 import { ApiResponse } from '../common/api-response';
 import { PagedList } from '../common/paged-list';
 import { IFiscalapiHttpClient } from '../http/fiscalapi-http-client.interface';
 import { ITicketService } from '../abstractions/ticket-service.interface';
 import { Ticket, TicketCodeResult, TicketIngestionResult, TicketListFilters } from '../models/ticket';
 import { QueryParam, toQueryString } from '../utils/list-query';
-
-/** Header de la ingesta idempotente. */
-const IDEMPOTENCY_KEY_HEADER = 'Idempotency-Key';
+import { idempotencyKeyConfig } from '../utils/idempotency';
 
 /**
  * Implementación del servicio de tickets de Auto CFDI
@@ -41,9 +38,11 @@ export class TicketService implements ITicketService {
     }
 
     // POST /api/v4/tickets, con el header Idempotency-Key solo si se pasa
-    const config: AxiosRequestConfig | undefined =
-      idempotencyKey === undefined ? undefined : { headers: { [IDEMPOTENCY_KEY_HEADER]: idempotencyKey } };
-    return this.httpClient.postAsync<TicketIngestionResult, Ticket>(this.baseEndpoint, ticket, config);
+    return this.httpClient.postAsync<TicketIngestionResult, Ticket>(
+      this.baseEndpoint,
+      ticket,
+      idempotencyKeyConfig(idempotencyKey),
+    );
   }
 
   /**

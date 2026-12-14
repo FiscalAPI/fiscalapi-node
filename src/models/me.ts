@@ -21,6 +21,12 @@ export interface MeInfo {
   /** Tenant de la persona (el del header X-TENANT-KEY). */
   tenantId: string;
 
+  /** Nombre del tenant; al suplantar, el del tenant suplantado. */
+  tenantName?: string | null;
+
+  /** Nombre o razón social del owner del tenant; null si no tiene owner. */
+  ownerName?: string | null;
+
   /** Ambiente que responde: Development, Test o Production. */
   environment: string;
 

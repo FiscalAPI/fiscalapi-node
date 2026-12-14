@@ -2,6 +2,7 @@ import { ApiResponse } from '../common/api-response';
 import { IFiscalapiHttpClient } from '../http/fiscalapi-http-client.interface';
 import { IManifestService } from '../abstractions/manifest-service.interface';
 import { SignManifestRequest, SignManifestResponse } from '../models/manifest';
+import { idempotencyKeyConfig } from '../utils/idempotency';
 
 /**
  * Implementación del servicio de manifiestos
@@ -29,12 +30,16 @@ export class ManifestService implements IManifestService {
   /**
    * @inheritdoc
    */
-  async sign(request: SignManifestRequest): Promise<ApiResponse<SignManifestResponse>> {
+  async sign(request: SignManifestRequest, idempotencyKey?: string): Promise<ApiResponse<SignManifestResponse>> {
     if (!request) {
       throw new Error('request cannot be null');
     }
 
-    // POST /api/v4/manifests
-    return this.httpClient.postAsync<SignManifestResponse, SignManifestRequest>(this.baseEndpoint, request);
+    // POST /api/v4/manifests, con el header Idempotency-Key solo si se pasa
+    return this.httpClient.postAsync<SignManifestResponse, SignManifestRequest>(
+      this.baseEndpoint,
+      request,
+      idempotencyKeyConfig(idempotencyKey),
+    );
   }
 }

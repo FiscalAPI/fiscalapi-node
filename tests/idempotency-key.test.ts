@@ -1,12 +1,13 @@
 /**
- * Llave de idempotencia opcional en `invoices.create` (POST /api/v4/invoices) y `stamps.transferStamps`
- * (POST /api/v4/stamps): con una llave de idempotencia, la petición lleva el header `Idempotency-Key` con ese valor; sin ella, no lo lleva.
- * El cuerpo no cambia en ninguno de los dos casos.
+ * Llave de idempotencia opcional en `invoices.create` (POST /api/v4/invoices), `stamps.transferStamps`
+ * (POST /api/v4/stamps) y `manifests.sign` (POST /api/v4/manifests): con una llave de idempotencia, la petición lleva el
+ * header `Idempotency-Key` con ese valor; sin ella, no lo lleva. El cuerpo no cambia en ninguno de los dos casos.
  */
 import { FakeApi } from './fake-api';
 import { InvoiceService } from '../src/services/invoice-service';
 import { StampService } from '../src/services/stamp-service';
-import { Invoice } from '../src/index';
+import { ManifestService } from '../src/services/manifest-service';
+import { Invoice, SignManifestRequest } from '../src/index';
 
 const API_VERSION = 'v4';
 const BASE_URL = 'https://sdk-tests.fiscalapi.invalid';
@@ -93,5 +94,34 @@ describe('stamps.transferStamps con Idempotency-Key', () => {
 
     expect(api.requests).toHaveLength(1);
     expect(api.requests[0].headers).not.toHaveProperty('Idempotency-Key');
+  });
+});
+
+describe('manifests.sign con Idempotency-Key', () => {
+  const signRequest: SignManifestRequest = {
+    base64Cer: 'TUlJQ0VSVElGSUNBRE8=',
+    base64Key: 'TUlJTExBVkVQUklWQURB',
+    password: 'sdk-tests',
+  };
+
+  test('con llave de idempotencia, envía el header Idempotency-Key con ese valor', async () => {
+    await new ManifestService(api.httpClient, API_VERSION).sign(signRequest, IDEMPOTENCY_KEY);
+
+    expect(api.requests).toHaveLength(1);
+    const [request] = api.requests;
+    expect(request.method).toBe('POST');
+    expect(request.url).toBe(`${BASE_URL}/api/v4/manifests`);
+    expect(request.body).toStrictEqual(signRequest);
+    expect(request.headers['Idempotency-Key']).toBe(IDEMPOTENCY_KEY);
+  });
+
+  test('sin llave de idempotencia, no envía el header Idempotency-Key', async () => {
+    await new ManifestService(api.httpClient, API_VERSION).sign(signRequest);
+
+    expect(api.requests).toHaveLength(1);
+    const [request] = api.requests;
+    expect(request.url).toBe(`${BASE_URL}/api/v4/manifests`);
+    expect(request.body).toStrictEqual(signRequest);
+    expect(request.headers).not.toHaveProperty('Idempotency-Key');
   });
 });

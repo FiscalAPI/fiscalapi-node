@@ -15,9 +15,7 @@ import {
 } from '../models/invoice';
 import { PagedList } from '../common/paged-list';
 import { isListFilters, toQueryString } from '../utils/list-query';
-
-/** Header de la llave de idempotencia; el mismo que usa el servicio de tickets. */
-const IDEMPOTENCY_KEY_HEADER = 'Idempotency-Key';
+import { idempotencyKeyConfig } from '../utils/idempotency';
 
 /**
  * Implementación del servicio de facturas
@@ -63,7 +61,7 @@ export class InvoiceService extends BaseFiscalapiService<Invoice> implements IIn
     return await this.executeRequest<Invoice, Invoice>({
       data: model,
       method: 'POST',
-      config: idempotencyKey === undefined ? undefined : { headers: { [IDEMPOTENCY_KEY_HEADER]: idempotencyKey } },
+      config: idempotencyKeyConfig(idempotencyKey),
     });
   }
 

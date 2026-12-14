@@ -37,6 +37,9 @@ export interface Product extends BaseDto {
   
   /** Impuestos aplicables al producto. Default: [IVA 16%] */
   productTaxes?: ProductTax[];
+
+  /** ID del tenant al que pertenece el producto. Atributo de sólo lectura */
+  tenantId?: string;
 }
 
 
@@ -67,6 +70,9 @@ export interface ProductTax {
 
   /** Tipo de impuesto "Tasa" Tasa | "Cuota" Cuota | "Exento" Exento Expandido */
   taxType?: CatalogDto;
+
+  /** ID del tenant al que pertenece el impuesto del producto. Atributo de sólo lectura */
+  tenantId?: string;
 }
 
 /**
