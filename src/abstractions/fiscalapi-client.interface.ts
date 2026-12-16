@@ -10,6 +10,8 @@ import { IProductService } from './product-service.interface';
 import { ISatValidationService } from './sat-validation-service.interface';
 import { ITicketService } from './ticket-service.interface';
 import { IMeService } from './me-service.interface';
+import { IReportRuleService } from './report-rule-service.interface';
+import { IReportService } from './report-service.interface';
 import { IStampService } from './stamp-service.interface';
 import { ITaxFileService } from './tax-file-service.interface';
 
@@ -86,4 +88,14 @@ export interface IFiscalapiClient {
    * Servicio de la persona de la credencial (GET /api/v4/me)
    */
   me: IMeService;
+
+  /**
+   * Servicio de reglas de reporte
+   */
+  reportRules: IReportRuleService;
+
+  /**
+   * Servicio de reportes
+   */
+  reports: IReportService;
 }

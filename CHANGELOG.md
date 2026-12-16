@@ -2,6 +2,17 @@
 
 Cambios del SDK y notas de comportamiento del API de FiscalAPI que afectan a quien usa el SDK.
 
+## [4.0.486] - 2026-12-16
+
+### Agregado
+
+- Servicio de reglas de reporte (`reportRules`, `IReportRuleService`): `getList()`, `getById(id)`, `create(rule)` (devuelve el id de la regla), `update(id, rule)` (devuelve `true` si se actualizó) y `delete(id)`. La lista no está paginada.
+- Servicio de reportes (`reports`, `IReportService`): `getList()` devuelve los reportes que puede usar una regla de reporte en sus campos `*ReportId`, primero los del sistema y después los del tenant.
+
+### Cambiado
+
+- Reglas de reporte: editar o eliminar la regla predeterminada de FiscalAPI (id `1`) responde 404 (`No such resource for the given Id: 1`), como al consultarla, en lugar de 403 `Operation denied.`: fuera de FiscalAPI esa regla no existe.
+
 ## [4.0.484] - 2026-12-10
 
 ### Agregado

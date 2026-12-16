@@ -20,6 +20,10 @@ import { CatalogService } from './catalog-service';
 import { DownloadCatalogService } from './download-catalog-service';
 import { DownloadRuleService } from './download-rule-service';
 import { DownloadRequestService } from './download-request-service';
+import { IReportRuleService } from '../abstractions/report-rule-service.interface';
+import { IReportService } from '../abstractions/report-service.interface';
+import { ReportRuleService } from './report-rule-service';
+import { ReportService } from './report-service';
 import { InvoiceService } from './invoice-service';
 import { ManifestService } from './manifest-service';
 import { PersonService } from './person-service';
@@ -105,6 +109,16 @@ export class FiscalapiClient implements IFiscalapiClient {
   readonly me: IMeService;
 
   /**
+   * Servicio de reglas de reporte
+   */
+  readonly reportRules: IReportRuleService;
+
+  /**
+   * Servicio de reportes
+   */
+  readonly reports: IReportService;
+
+  /**
    * Crea una nueva instancia del cliente de FiscalAPI
    * @param {FiscalapiSettings} settings - Configuración
    * @private
@@ -129,6 +143,8 @@ export class FiscalapiClient implements IFiscalapiClient {
     this.satValidations = new SatValidationService(httpClient, apiVersion);
     this.tickets = new TicketService(httpClient, apiVersion);
     this.me = new MeService(httpClient, apiVersion);
+    this.reportRules = new ReportRuleService(httpClient, apiVersion);
+    this.reports = new ReportService(httpClient, apiVersion);
   }
 
   /**

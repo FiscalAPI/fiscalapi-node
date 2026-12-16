@@ -18,6 +18,8 @@ export type { IStampService } from './abstractions/stamp-service.interface';
 export type { ISatValidationService } from './abstractions/sat-validation-service.interface';
 export type { ITicketService } from './abstractions/ticket-service.interface';
 export type { IMeService } from './abstractions/me-service.interface';
+export type { IReportRuleService } from './abstractions/report-rule-service.interface';
+export type { IReportService } from './abstractions/report-service.interface';
 export type { IEmployeeService } from './abstractions/employee-service.interface';
 export type { IEmployerService } from './abstractions/employer-service.interface';
 
@@ -140,6 +142,9 @@ export type {
   XmlTax,
   XmlComplement
 } from './models/download';
+
+export type { ReportRule } from './models/report-rule';
+export type { Report } from './models/report';
 
 export type {
   StampTransaction,
