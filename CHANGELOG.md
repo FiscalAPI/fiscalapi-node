@@ -2,6 +2,13 @@
 
 Cambios del SDK y notas de comportamiento del API de FiscalAPI que afectan a quien usa el SDK.
 
+## [4.0.486] - 2026-12-16
+
+### Agregado
+
+- Servicio de reglas de reporte (`reportRules`, `IReportRuleService`): `getList()`, `getById(id)`, `create(rule)` (devuelve el id de la regla), `update(id, rule)` (devuelve `true` si se actualizó) y `delete(id)`. La lista no está paginada.
+- Servicio de reportes (`reports`, `IReportService`): `getList()` devuelve los reportes que puede usar una regla de reporte en sus campos `*ReportId`, primero los del sistema y después los del tenant.
+
 ## [4.0.484] - 2026-12-10
 
 ### Agregado
