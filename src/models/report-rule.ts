@@ -18,19 +18,19 @@ export interface ReportRule extends BaseDto {
   /** Color del texto sobre las bandas del PDF, en formato #RRGGBB */
   fontColor?: string;
 
-  /** Id del reporte de los CFDI de ingreso (I), de los que lista `reports.list` */
+  /** Id del reporte de los CFDI de ingreso (I), de los que lista `reports.getList()` */
   incomeReportId?: string;
 
-  /** Id del reporte de los CFDI de egreso (E), de los que lista `reports.list` */
+  /** Id del reporte de los CFDI de egreso (E), de los que lista `reports.getList()` */
   creditNoteReportId?: string;
 
-  /** Id del reporte de los CFDI de pago (P), de los que lista `reports.list` */
+  /** Id del reporte de los CFDI de pago (P), de los que lista `reports.getList()` */
   paymentReportId?: string;
 
-  /** Id del reporte de los CFDI de nómina (N), de los que lista `reports.list` */
+  /** Id del reporte de los CFDI de nómina (N), de los que lista `reports.getList()` */
   payrollReportId?: string;
 
-  /** Id del reporte de los CFDI de traslado (T), de los que lista `reports.list` */
+  /** Id del reporte de los CFDI de traslado (T), de los que lista `reports.getList()` */
   transportationReportId?: string;
 
   /** ID del tenant al que pertenece la regla de reporte. Atributo de sólo lectura */
