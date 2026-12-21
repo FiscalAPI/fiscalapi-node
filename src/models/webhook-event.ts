@@ -34,14 +34,19 @@ export interface WebhookEventData {
   /**
    * Estado al que llegó el recurso, con los códigos públicos de la API v4 (factura `V`, `C`, `X`; solicitud de descarga
    * `1`, `2`, `3`, `-1`; regla de descarga `1`..`4`, `-1`); en `credit_balance.*` es el nivel del saldo: `normal`, `low`,
-   * `critical` o `depleted`. Null si el tipo de evento no lo lleva.
+   * `critical` o `depleted`; en `usage_order.*`, el estado de la orden: `open`, `paid`, `waived` o `uncollectible`; en
+   * `billing_scheme.*`, el esquema de cobro: `Prepaid` o `PayAsYouGo`. Null si el tipo de evento no lo lleva.
    */
   status: string | null;
 
   /** Estado del que salió el recurso, con los mismos códigos que `status`; null si no aplica. */
   previousStatus: string | null;
 
-  /** Por qué no procedió la cancelación en `invoice.cancellation_rejected`; null en los demás eventos. */
+  /**
+   * El motivo del cambio; null en los demás eventos. En `invoice.cancellation_rejected`, por qué no procedió la
+   * cancelación. En `usage_order.paid`, la vía del pago: `automaticCharge` o `checkout`. En `billing_scheme.*`, por qué
+   * cambió el esquema: `accepted`, `restored`, `overdue`, `uncollectible` o `ended`.
+   */
   reason?: string | null;
 
   /** Código del tipo de crédito (`stamp`, `validation`, `ticket`) en los eventos `credit_balance.*`; null en los demás. */
@@ -54,8 +59,8 @@ export interface WebhookRelatedObject {
   id: string;
 
   /**
-   * Tipo de recurso: `invoice`, `download_request`, `download_rule`, `person` o `webhook` (el de
-   * `WebhookEventTypes.WebhookTest`); el conjunto puede crecer.
+   * Tipo de recurso: `invoice`, `download_request`, `download_rule`, `person`, `usage_order` (`url`
+   * `/api/v4/pay-as-you-go/orders/{id}`) o `webhook` (el de `WebhookEventTypes.WebhookTest`); el conjunto puede crecer.
    */
   type: string;
 
@@ -68,7 +73,9 @@ export interface WebhookRelatedObject {
 
 /**
  * Tipos de evento de webhook, como llegan en `WebhookEvent.type`. Los de un cambio de estado nombran el estado al que
- * llegó el recurso. Son una ayuda para comparar: el catálogo puede crecer y un tipo desconocido se ignora.
+ * llegó el recurso. Son una ayuda para comparar: el catálogo puede crecer y un tipo desconocido se ignora. Los
+ * `usage_order.*` y `billing_scheme.*` son de selección explícita: un webhook con `*` no los recibe; hay que listarlos en
+ * sus eventos.
  */
 export const WebhookEventTypes = {
   /** La factura pasó de vigente a cancelación en proceso (`V` → `C`). */
@@ -98,4 +105,25 @@ export const WebhookEventTypes = {
   CreditBalanceCritical: 'credit_balance.critical',
   /** El saldo de un tipo de crédito se agotó (`depleted`); el tipo está en `data.creditType`. */
   CreditBalanceDepleted: 'credit_balance.depleted',
+  /**
+   * La orden de pago por uso quedó abierta (`open`): nació con cargo o una reversa de su pago la reabrió. El recurso es
+   * la orden (`usage_order`). De selección explícita.
+   */
+  UsageOrderOpen: 'usage_order.open',
+  /** La orden de pago por uso se pagó (`paid`); `data.reason` dice la vía: `automaticCharge` o `checkout`. De selección explícita. */
+  UsageOrderPaid: 'usage_order.paid',
+  /** FiscalAPI condonó la orden de pago por uso (`waived`). De selección explícita. */
+  UsageOrderWaived: 'usage_order.waived',
+  /** Una disputa perdida dejó la orden de pago por uso sin pagar (`uncollectible`). De selección explícita. */
+  UsageOrderUncollectible: 'usage_order.uncollectible',
+  /**
+   * El tenant pasó al esquema de pago por uso (`PayAsYouGo`); `data.reason` es `accepted` o `restored`. El recurso es el
+   * owner del tenant (`person`). De selección explícita.
+   */
+  BillingSchemePayAsYouGo: 'billing_scheme.pay_as_you_go',
+  /**
+   * El tenant pasó a prepago (`Prepaid`); `data.reason` es `overdue`, `uncollectible` o `ended`. El recurso es el owner
+   * del tenant (`person`). De selección explícita.
+   */
+  BillingSchemePrepaid: 'billing_scheme.prepaid',
 } as const;
