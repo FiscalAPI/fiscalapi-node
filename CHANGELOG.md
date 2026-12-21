@@ -2,6 +2,12 @@
 
 Cambios del SDK y notas de comportamiento del API de FiscalAPI que afectan a quien usa el SDK.
 
+## [4.0.492] - 2026-12-20
+
+### Agregado
+
+- Persona (`persons.getById()`, `persons.getList()` y las respuestas de crear y actualizar): cuatro campos de solo lectura. `billingSchemeId` (string, p. ej. `"Prepaid"` o `"PayAsYouGo"`) y `billingScheme` (catálogo con `id`, `description`, `createdAt` y `updatedAt`) indican el esquema de cobro de la persona. `paymentTermId` (string, p. ej. `"30"`) y `paymentTerm` (catálogo, p. ej. `{ id: "30", description: "30 días" }`) indican el plazo de pago; pueden venir vacíos (`null`) si la persona no tiene plazo. Son de solo lectura: no los asigne al crear ni al actualizar.
+
 ## [4.0.486] - 2026-12-16
 
 ### Agregado

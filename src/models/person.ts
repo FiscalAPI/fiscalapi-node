@@ -116,6 +116,18 @@ export interface Person extends BaseDto {
 
   /** Estado de la carta manifiesto expandido. Atributo de sólo lectura */
   manifestStatus?: CatalogDto;
+
+  /** Clave del esquema de cobro de la persona ("Prepaid" o "PayAsYouGo"). Atributo de sólo lectura */
+  billingSchemeId?: string;
+
+  /** Esquema de cobro expandido. Atributo de sólo lectura */
+  billingScheme?: CatalogDto;
+
+  /** Clave del plazo de pago de la persona (p. ej. "30"); puede venir vacía. Atributo de sólo lectura */
+  paymentTermId?: string | null;
+
+  /** Plazo de pago expandido (p. ej. "30 días"); puede venir vacío. Atributo de sólo lectura */
+  paymentTerm?: CatalogDto | null;
 }
 
 /**
