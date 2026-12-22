@@ -2,6 +2,16 @@
 
 Cambios del SDK y notas de comportamiento del API de FiscalAPI que afectan a quien usa el SDK.
 
+## [4.0.492] - 2026-12-20
+
+### Agregado
+
+- Persona (`persons.getById()`, `persons.getList()` y las respuestas de crear y actualizar): cuatro campos de solo lectura. `billingSchemeId` (string, p. ej. `"Prepaid"` o `"PayAsYouGo"`) y `billingScheme` (catálogo con `id`, `description`, `createdAt` y `updatedAt`) indican el esquema de cobro de la persona. `paymentTermId` (string, p. ej. `"30"`) y `paymentTerm` (catálogo, p. ej. `{ id: "30", description: "30 días" }`) indican el plazo de pago; pueden venir vacíos (`null`) si la persona no tiene plazo. Son de solo lectura: no los asigne al crear ni al actualizar.
+- Eventos de webhook del pago por uso: `WebhookEventTypes.UsageOrderOpen` (`usage_order.open`), `UsageOrderPaid` (`usage_order.paid`), `UsageOrderWaived` (`usage_order.waived`) y `UsageOrderUncollectible` (`usage_order.uncollectible`), con `data.status` y `data.previousStatus` en `open`, `paid`, `waived` o `uncollectible`; y `BillingSchemePayAsYouGo` (`billing_scheme.pay_as_you_go`) y `BillingSchemePrepaid` (`billing_scheme.prepaid`), con `data.status` y `data.previousStatus` en `Prepaid` o `PayAsYouGo`.
+- `data.reason` en `usage_order.paid` es `automaticCharge` o `checkout`, y en `billing_scheme.*` es `accepted`, `restored`, `overdue`, `uncollectible` o `ended`.
+- `data.relatedObject.type` puede ser `usage_order` (`url` `/api/v4/pay-as-you-go/orders/{id}`) en los eventos `usage_order.*`; en `billing_scheme.*` es `person`, el owner del tenant.
+- Los seis son de selección explícita: un webhook suscrito a `*` no los recibe; hay que listarlos en sus eventos.
+
 ## [4.0.486] - 2026-12-16
 
 ### Agregado
