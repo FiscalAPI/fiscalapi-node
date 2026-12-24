@@ -192,6 +192,7 @@ test('las constantes de tipo son los tipos del back', () => {
     InvoiceCancellationRequested: 'invoice.cancellation_requested',
     InvoiceCanceled: 'invoice.canceled',
     InvoiceCancellationRejected: 'invoice.cancellation_rejected',
+    InvoiceRecovered: 'invoice.recovered',
     DownloadRequestCompleted: 'download_request.completed',
     DownloadRequestAbandoned: 'download_request.abandoned',
     DownloadRuleSuspended: 'download_rule.suspended',
