@@ -61,7 +61,7 @@ const currentDate: string = formatSatDate(DateTime.now().setZone('America/Mexico
 
 // Tipo de cambio USD del complemento. Debe coincidir con el publicado en el DOF para la fecha del CFDI,
 // de lo contrario el SAT rechaza el comprobante con CCE121. Se envía como string para conservar los 4 decimales.
-const tipoCambioUsdDof: string = '16.9722';
+const tipoCambioUsdDof: string = '19.9072';
 
 // IDs de personas previamente registradas en FiscalAPI (emisor y receptor)
 const issuerId: string = '<issuer-id>';
@@ -314,6 +314,7 @@ async function facturaCEIngresoConCartaPorte31PorReferencias(client: IFiscalapiC
     paymentFormCode: '99',
     paymentMethodCode: 'PUE',
     currencyCode: 'USD',
+    exchangeRate: Number(tipoCambioUsdDof),
     typeCode: 'I',
     expeditionZipCode: '42501',
     series: 'CCE',
@@ -402,8 +403,8 @@ async function facturaCEIngresoDiferentesMonedasPorReferencias(client: IFiscalap
       fraccionArancelariaId: '2402200100',
       cantidadAduana: '2.00',
       unidadAduanaId: '01',
-      valorUnitarioAduana: '11.74',
-      valorDolares: '23.47'
+      valorUnitarioAduana: '10.05',
+      valorDolares: '20.09'
     }
   ];
 
@@ -650,6 +651,7 @@ async function facturaCEReceptorExtranjeroPorReferencias(client: IFiscalapiClien
     paymentFormCode: '99',
     paymentMethodCode: 'PPD',
     currencyCode: 'USD',
+    exchangeRate: Number(tipoCambioUsdDof),
     typeCode: 'I',
     expeditionZipCode: '42501',
     series: 'CCE',
@@ -762,6 +764,7 @@ async function facturaCEReceptorNacionalPorReferencias(client: IFiscalapiClient)
     paymentFormCode: '99',
     paymentMethodCode: 'PPD',
     currencyCode: 'USD',
+    exchangeRate: Number(tipoCambioUsdDof),
     typeCode: 'I',
     expeditionZipCode: '42501',
     series: 'CCE',
@@ -1117,6 +1120,7 @@ async function facturaCETrasladoTrasladoMercanciaPropiaPorReferencias(client: IF
   const invoice: Invoice = {
     versionCode: '4.0',
     currencyCode: 'USD',
+    exchangeRate: Number(tipoCambioUsdDof),
     typeCode: 'T',
     expeditionZipCode: '42501',
     series: 'CCE',
@@ -1223,6 +1227,7 @@ async function facturaCETrasladoTrasladoPorReferencias(client: IFiscalapiClient)
   const invoice: Invoice = {
     versionCode: '4.0',
     currencyCode: 'USD',
+    exchangeRate: Number(tipoCambioUsdDof),
     typeCode: 'T',
     expeditionZipCode: '42501',
     series: 'CCE',
@@ -1334,6 +1339,7 @@ async function facturaCEUnidadesDeMedidaNoEquivalentesPorReferencias(client: IFi
     paymentFormCode: '99',
     paymentMethodCode: 'PPD',
     currencyCode: 'USD',
+    exchangeRate: Number(tipoCambioUsdDof),
     typeCode: 'I',
     expeditionZipCode: '42501',
     series: 'CCE',

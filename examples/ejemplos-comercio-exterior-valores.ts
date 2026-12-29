@@ -48,7 +48,7 @@ const currentDate: string = formatSatDate(DateTime.now().setZone('America/Mexico
 
 // Tipo de cambio USD del complemento. Debe coincidir con el publicado en el DOF para la fecha del CFDI,
 // de lo contrario el SAT rechaza el comprobante con CCE121. Se envía como string para conservar los 4 decimales.
-const tipoCambioUsdDof: string = '16.9722';
+const tipoCambioUsdDof: string = '19.9072';
 
 // Sellos SAT de prueba (ESCUELA KEMPER URGATE)
 const escuelaKemperUrgateBase64Cer: string = "MIIFsDCCA5igAwIBAgIUMzAwMDEwMDAwMDA1MDAwMDM0MTYwDQYJKoZIhvcNAQELBQAwggErMQ8wDQYDVQQDDAZBQyBVQVQxLjAsBgNVBAoMJVNFUlZJQ0lPIERFIEFETUlOSVNUUkFDSU9OIFRSSUJVVEFSSUExGjAYBgNVBAsMEVNBVC1JRVMgQXV0aG9yaXR5MSgwJgYJKoZIhvcNAQkBFhlvc2Nhci5tYXJ0aW5lekBzYXQuZ29iLm14MR0wGwYDVQQJDBQzcmEgY2VycmFkYSBkZSBjYWxpejEOMAwGA1UEEQwFMDYzNzAxCzAJBgNVBAYTAk1YMRkwFwYDVQQIDBBDSVVEQUQgREUgTUVYSUNPMREwDwYDVQQHDAhDT1lPQUNBTjERMA8GA1UELRMIMi41LjQuNDUxJTAjBgkqhkiG9w0BCQITFnJlc3BvbnNhYmxlOiBBQ0RNQS1TQVQwHhcNMjMwNTE4MTE0MzUxWhcNMjcwNTE4MTE0MzUxWjCB1zEnMCUGA1UEAxMeRVNDVUVMQSBLRU1QRVIgVVJHQVRFIFNBIERFIENWMScwJQYDVQQpEx5FU0NVRUxBIEtFTVBFUiBVUkdBVEUgU0EgREUgQ1YxJzAlBgNVBAoTHkVTQ1VFTEEgS0VNUEVSIFVSR0FURSBTQSBERSBDVjElMCMGA1UELRMcRUtVOTAwMzE3M0M5IC8gVkFEQTgwMDkyN0RKMzEeMBwGA1UEBRMVIC8gVkFEQTgwMDkyN0hTUlNSTDA1MRMwEQYDVQQLEwpTdWN1cnNhbCAxMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtmecO6n2GS0zL025gbHGQVxznPDICoXzR2uUngz4DqxVUC/w9cE6FxSiXm2ap8Gcjg7wmcZfm85EBaxCx/0J2u5CqnhzIoGCdhBPuhWQnIh5TLgj/X6uNquwZkKChbNe9aeFirU/JbyN7Egia9oKH9KZUsodiM/pWAH00PCtoKJ9OBcSHMq8Rqa3KKoBcfkg1ZrgueffwRLws9yOcRWLb02sDOPzGIm/jEFicVYt2Hw1qdRE5xmTZ7AGG0UHs+unkGjpCVeJ+BEBn0JPLWVvDKHZAQMj6s5Bku35+d/MyATkpOPsGT/VTnsouxekDfikJD1f7A1ZpJbqDpkJnss3vQIDAQABox0wGzAMBgNVHRMBAf8EAjAAMAsGA1UdDwQEAwIGwDANBgkqhkiG9w0BAQsFAAOCAgEAFaUgj5PqgvJigNMgtrdXZnbPfVBbukAbW4OGnUhNrA7SRAAfv2BSGk16PI0nBOr7qF2mItmBnjgEwk+DTv8Zr7w5qp7vleC6dIsZFNJoa6ZndrE/f7KO1CYruLXr5gwEkIyGfJ9NwyIagvHHMszzyHiSZIA850fWtbqtythpAliJ2jF35M5pNS+YTkRB+T6L/c6m00ymN3q9lT1rB03YywxrLreRSFZOSrbwWfg34EJbHfbFXpCSVYdJRfiVdvHnewN0r5fUlPtR9stQHyuqewzdkyb5jTTw02D2cUfL57vlPStBj7SEi3uOWvLrsiDnnCIxRMYJ2UA2ktDKHk+zWnsDmaeleSzonv2CHW42yXYPCvWi88oE1DJNYLNkIjua7MxAnkNZbScNw01A6zbLsZ3y8G6eEYnxSTRfwjd8EP4kdiHNJftm7Z4iRU7HOVh79/lRWB+gd171s3d/mI9kte3MRy6V8MMEMCAnMboGpaooYwgAmwclI2XZCczNWXfhaWe0ZS5PmytD/GDpXzkX0oEgY9K/uYo5V77NdZbGAjmyi8cE2B2ogvyaN2XfIInrZPgEffJ4AB7kFA2mwesdLOCh0BLD9itmCve3A1FGR4+stO2ANUoiI3w3Tv2yQSg4bjeDlJ08lXaaFCLW2peEXMXjQUk7fmpb5MNuOUTW6BE=";
@@ -316,6 +316,7 @@ async function facturaCEIngresoConCartaPorte31PorValores(client: IFiscalapiClien
     paymentFormCode: '99',
     paymentMethodCode: 'PUE',
     currencyCode: 'USD',
+    exchangeRate: Number(tipoCambioUsdDof),
     typeCode: 'I',
     expeditionZipCode: '42501',
     series: 'CCE',
@@ -408,8 +409,8 @@ async function facturaCEIngresoDiferentesMonedasPorValores(client: IFiscalapiCli
       fraccionArancelariaId: '2402200100',
       cantidadAduana: '2.00',
       unidadAduanaId: '01',
-      valorUnitarioAduana: '11.74',
-      valorDolares: '23.47'
+      valorUnitarioAduana: '10.05',
+      valorDolares: '20.09'
     }
   ];
 
@@ -670,6 +671,7 @@ async function facturaCEReceptorExtranjeroPorValores(client: IFiscalapiClient): 
     paymentFormCode: '99',
     paymentMethodCode: 'PPD',
     currencyCode: 'USD',
+    exchangeRate: Number(tipoCambioUsdDof),
     typeCode: 'I',
     expeditionZipCode: '42501',
     series: 'CCE',
@@ -786,6 +788,7 @@ async function facturaCEReceptorNacionalPorValores(client: IFiscalapiClient): Pr
     paymentFormCode: '99',
     paymentMethodCode: 'PPD',
     currencyCode: 'USD',
+    exchangeRate: Number(tipoCambioUsdDof),
     typeCode: 'I',
     expeditionZipCode: '42501',
     series: 'CCE',
@@ -1121,6 +1124,7 @@ async function facturaCETrasladoTrasladoMercanciaPropiaPorValores(client: IFisca
   const invoice: Invoice = {
     versionCode: '4.0',
     currencyCode: 'USD',
+    exchangeRate: Number(tipoCambioUsdDof),
     typeCode: 'T',
     expeditionZipCode: '42501',
     series: 'CCE',
@@ -1227,6 +1231,7 @@ async function facturaCETrasladoTrasladoPorValores(client: IFiscalapiClient): Pr
   const invoice: Invoice = {
     versionCode: '4.0',
     currencyCode: 'USD',
+    exchangeRate: Number(tipoCambioUsdDof),
     typeCode: 'T',
     expeditionZipCode: '42501',
     series: 'CCE',
@@ -1342,6 +1347,7 @@ async function facturaCEUnidadesDeMedidaNoEquivalentesPorValores(client: IFiscal
     paymentFormCode: '99',
     paymentMethodCode: 'PPD',
     currencyCode: 'USD',
+    exchangeRate: Number(tipoCambioUsdDof),
     typeCode: 'I',
     expeditionZipCode: '42501',
     series: 'CCE',

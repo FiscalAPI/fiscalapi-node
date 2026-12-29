@@ -156,7 +156,7 @@ export interface PaymentComplement {
   /** Código de la moneda utilizada en el pago. Catálogo del SAT c_Moneda. Default: "MXN" */
   currencyCode: string;
 
-  /** Tipo de cambio FIX conforme a la moneda registrada en la factura. Default: 1 */
+  /** Tipo de cambio de la moneda del pago a MXN. Obligatorio con una moneda distinta de MXN; con MXN puede omitirse */
   exchangeRate?: number | string;
 
   /** Monto del pago */
@@ -179,6 +179,18 @@ export interface PaymentComplement {
 
   /** Nombre del banco ordenante extranjero. Obligatorio cuando sourceBankTin es XEXX010101000 */
   foreignBankName?: string;
+
+  /** Tipo de cadena de pago (TipoCadPago): "01", SPEI. Los cuatro datos del comprobante van juntos o no van */
+  paymentTypeCode?: string;
+
+  /** Certificado del comprobante de pago, en base64 (CertPago) */
+  base64PaymentCertificate?: string;
+
+  /** Cadena original del comprobante de pago (CadPago) */
+  paymentOriginalString?: string;
+
+  /** Sello digital del comprobante de pago, en base64 (SelloPago) */
+  signatureValue?: string;
 
   /** Facturas pagadas con el pago recibido */
   paidInvoices: PaymentPaidInvoice[];
@@ -1501,7 +1513,7 @@ export interface Invoice extends BaseDto {
   /** Condiciones de pago aplicables a la factura */
   paymentConditions?: string;
 
-  /** Tipo de cambio FIX conforme a la moneda registrada en la factura. Default: 1 */
+  /** Tipo de cambio. Obligatorio con una moneda distinta de MXN y XXX: el del día de la operación. Con MXN y XXX puede omitirse */
   exchangeRate?: number;
 
   /** El emisor de la factura */
@@ -1725,7 +1737,7 @@ export interface InvoicePayment {
   /** Código de la moneda utilizada en el pago. Catálogo del SAT c_Moneda. Default: "MXN" */
   currencyCode: string;
 
-  /** Tipo de cambio FIX conforme a la moneda registrada en la factura. Default: 1 */
+  /** Tipo de cambio de la moneda del pago a MXN. Obligatorio con una moneda distinta de MXN; con MXN puede omitirse */
   exchangeRate?: number | string;
 
   /** Monto del pago */
