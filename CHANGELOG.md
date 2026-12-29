@@ -13,6 +13,10 @@ Cambios del SDK y notas de comportamiento del API de FiscalAPI que afectan a qui
 
 - `PaymentComplement`: `paymentTypeCode`, `base64PaymentCertificate`, `paymentOriginalString` y `signatureValue` (`string`, opcionales), los datos del comprobante SPEI del pago (TipoCadPago, CertPago, CadPago y SelloPago). Sin asignarlos, no se envían.
 
+### Seguridad
+
+- axios sube a `^1.22.0`, que corrige un aviso de seguridad (GHSA-26pv-57r2-4g6r). Sin cambios de API.
+
 ### Documentación
 
 - Los ejemplos de Comercio Exterior en `USD` envían `exchangeRate`, con el mismo valor que `tipoCambioUSD`.
