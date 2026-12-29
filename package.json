@@ -1,6 +1,6 @@
 {
   "name": "fiscalapi",
-  "version": "4.0.498",
+  "version": "4.0.601",
   "description": "SDK de Node.js para Fiscalapi",
   "main": "dist/cjs/index.js",
   "module": "dist/esm/index.js",
@@ -52,7 +52,7 @@
     "url": "https://github.com/FiscalAPI/fiscalapi-node/issues"
   },
   "dependencies": {
-    "axios": "^1.20.0",
+    "axios": "^1.22.0",
     "form-data": "^4.0.6",
     "luxon": "^3.6.0"
   },
