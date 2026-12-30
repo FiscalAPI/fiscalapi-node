@@ -204,10 +204,10 @@ export interface PaymentPaidInvoice {
   uuid: string;
 
   /** Serie de la factura pagada */
-  series: string;
+  series?: string;
 
   /** Folio de la factura pagada */
-  number: string;
+  number?: string;
 
   /** Monto pagado en la factura */
   paymentAmount: number | string;
@@ -241,14 +241,17 @@ export interface PaymentPaidInvoice {
  * Impuesto de factura pagada en el complemento de pago
  */
 export interface PaymentPaidInvoiceTax {
+  /** Base del impuesto conforme al monto del pago, en la moneda de la factura pagada. Obligatoria con el factor "Cuota" */
+  base?: number | string;
+
   /** Código del impuesto. Catálogo del SAT c_Impuesto */
   taxCode: string;
 
   /** Tipo de factor. Catálogo del SAT c_TipoFactor */
   taxTypeCode: string;
 
-  /** Tasa del impuesto. Catálogo del SAT c_TasaOCuota */
-  taxRate: number | string;
+  /** Tasa del impuesto. Catálogo del SAT c_TasaOCuota. Un impuesto con el factor "Exento" no la lleva */
+  taxRate?: number | string;
 
   /** Código que indica la naturaleza del impuesto. "T": Impuesto Traslado, "R": Impuesto Retenido */
   taxFlagCode: string;
@@ -1531,12 +1534,6 @@ export interface Invoice extends BaseDto {
   /** Facturas relacionadas */
   relatedInvoices?: RelatedInvoice[];
 
-  /**
-   * Pago o pagos recibidos para liquidar parcial o totalmente una factura de ingreso emitida previamente
-   * @deprecated Use complement.payment instead
-   */
-  payments?: InvoicePayment[];
-
   /** Complementos de la factura (nómina, pago, impuestos locales, carta porte) */
   complement?: Complement;
 
@@ -1725,98 +1722,19 @@ export interface RelatedInvoice {
 }
 
 /**
- * Pago o pagos recibidos
+ * @deprecated Usa PaymentComplement
  */
-export interface InvoicePayment {
-  /** Fecha de pago. Se expresa en la forma AAAA-MM-DDThh:mm:ss */
-  paymentDate: string;
-
-  /** Código de la forma de pago del pago recibido. Catálogo del SAT c_FormaPago */
-  paymentFormCode: string;
-
-  /** Código de la moneda utilizada en el pago. Catálogo del SAT c_Moneda. Default: "MXN" */
-  currencyCode: string;
-
-  /** Tipo de cambio de la moneda del pago a MXN. Obligatorio con una moneda distinta de MXN; con MXN puede omitirse */
-  exchangeRate?: number | string;
-
-  /** Monto del pago */
-  amount: number | string;
-
-  /** RFC del banco origen. (Rfc del banco emisor del pago) */
-  sourceBankTin?: string;
-
-  /** Cuenta bancaria origen. (Cuenta bancaria del banco emisor del pago) */
-  sourceBankAccount?: string;
-
-  /** RFC del banco destino. (Rfc del banco receptor del pago) */
-  targetBankTin?: string;
-
-  /** Cuenta bancaria destino (Cuenta bancaria del banco receptor del pago) */
-  targetBankAccount?: string;
-
-  /** Facturas pagadas con el pago recibido */
-  paidInvoices: PaidInvoice[];
-}
+export type InvoicePayment = PaymentComplement;
 
 /**
- * Facturas pagadas con el pago recibido
+ * @deprecated Usa PaymentPaidInvoice
  */
-export interface PaidInvoice {
-  /** UUID de la factura pagada */
-  uuid: string;
-
-  /** Serie de la factura pagada */
-  series: string;
-
-  /** Monto pagado pagado en la factura */
-  paymentAmount: number | string;
-
-  /** Folio de la factura pagada */
-  number: string;
-
-  /** Código de la moneda utilizada en la factura pagada. Default: "MXN" */
-  currencyCode: string;
-
-  /** Número de parcialidad */
-  partialityNumber: number ;
-
-  /** Subtotal de la factura pagada */
-  subTotal: number | string;
-
-  /** Saldo anterior de la factura pagada */
-  previousBalance: number | string;
-
-  /** Saldo restante de la factura pagada */
-  remainingBalance: number | string;
-
-  /** Código de obligaciones de impuesto aplicables a la factura pagada */
-  taxObjectCode: string;
-
-  /** Equivalencia de la moneda. Default: 1 */
-  equivalence?: number | string;
-
-  /** Impuestos aplicables a la factura pagada */
-  paidInvoiceTaxes: PaidInvoiceTax[];
-}
+export type PaidInvoice = PaymentPaidInvoice;
 
 /**
- * Impuestos aplicables a la factura pagada
+ * @deprecated Usa PaymentPaidInvoiceTax
  */
-export interface PaidInvoiceTax {
- 
-  /** Código del impuesto. Catálogo del SAT c_Impuesto */
-  taxCode: string;
-
-  /** Tipo de factor. Catálogo del SAT c_TipoFactor */
-  taxTypeCode: string;
-
-  /** Tasa del impuesto. Catálogo del SAT c_TasaOCuota */
-  taxRate: number | string;
-
-  /** Código que indica la naturaleza del impuesto. "T": Impuesto Traslado, "R": Impuesto Retenido */
-  taxFlagCode: string;
-}
+export type PaidInvoiceTax = PaymentPaidInvoiceTax;
 
 /**
  * Respuesta del SAT. Contiene la información del timbrado
