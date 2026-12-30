@@ -798,8 +798,8 @@ async function main() : Promise<void> {
       //     }
       //   ],
       //   // Sección de pagos - específica para complementos de pago
-      //   payments: [
-      //     {
+      //   complement: {
+      //     payment: {
       //       paymentDate: "2025-03-31T14:44:56", // Fecha del pago (actualiza esta fecha)
       //       paymentFormCode: "28", // 28 - Tarjeta de débito
       //       currencyCode: "MXN",
@@ -832,7 +832,7 @@ async function main() : Promise<void> {
       //         }
       //       ]
       //     }
-      //   ]
+      //   }
       // };
       // const apiResponse = await client.invoices.create(invoice);
       // console.log('apiResponse:', apiResponse);
@@ -861,8 +861,8 @@ async function main() : Promise<void> {
         //   // ya que el sistema generará automáticamente el concepto requerido
           
         //   // Sección de pagos - específica para complementos de pago
-        //   payments: [
-        //     {
+        //   complement: {
+        //     payment: {
         //       paymentDate: "2025-03-31T14:44:56", // Actualizado a una fecha más reciente
         //       paymentFormCode: "28", // 28 - Tarjeta de débito
         //       currencyCode: "MXN",
@@ -895,7 +895,7 @@ async function main() : Promise<void> {
         //         }
         //       ]
         //     }
-        //   ]
+        //   }
         // };
 
         // const apiResponse = await client.invoices.create(invoice);
@@ -950,8 +950,8 @@ async function main() : Promise<void> {
     //     }
     //   ],
     //   // Sección de pagos - específica para complementos de pago
-    //   payments: [
-    //     {
+    //   complement: {
+    //     payment: {
     //       paymentDate: "2025-03-31T14:44:56", // Actualizado a una fecha más reciente
     //       paymentFormCode: "28", // 28 - Tarjeta de débito
     //       currencyCode: "USD", // El pago se realizó en dólares
@@ -997,7 +997,7 @@ async function main() : Promise<void> {
     //         }
     //       ]
     //     }
-    //   ]
+    //   }
     // };
 
     // const apiResponse = await client.invoices.create(invoice);
@@ -1051,8 +1051,8 @@ async function main() : Promise<void> {
     //     }
     //   ],
     //   // Sección de pagos - específica para complementos de pago
-    //   payments: [
-    //     {
+    //   complement: {
+    //     payment: {
     //       paymentDate: "2025-03-31T14:44:56", // Actualizado a una fecha más reciente
     //       paymentFormCode: "28", // 28 - Tarjeta de débito
     //       currencyCode: "MXN", // El pago se realizó en pesos mexicanos
@@ -1098,7 +1098,7 @@ async function main() : Promise<void> {
     //         }
     //       ]
     //     }
-    //   ]
+    //   }
     // };
 
     // const apiResponse = await client.invoices.create(invoice);
@@ -1152,8 +1152,8 @@ async function main() : Promise<void> {
     //     }
     //   ],
     //   // Sección de pagos - específica para complementos de pago
-    //   payments: [
-    //     {
+    //   complement: {
+    //     payment: {
     //       paymentDate: "2024-06-03T14:44:56", // Fecha del pago
     //       paymentFormCode: "28", // 28 - Tarjeta de débito
     //       currencyCode: "EUR", // El pago se realizó en euros
@@ -1199,7 +1199,7 @@ async function main() : Promise<void> {
     //         }
     //       ]
     //     }
-    //   ]
+    //   }
     // };
     
     // const apiResponse = await client.invoices.create(invoice);
